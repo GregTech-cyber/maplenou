@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* ── Thème dark (défaut) ── */
+:root {
+  --bg-base:        #f4f5f7;
+  --bg-surface:     #ffffff;
+  --bg-hover:       rgba(0,0,0,0.04);
+  --bg-active:      rgba(245,158,11,0.10);
+  --border:         rgba(0,0,0,0.08);
+  --text-primary:   #111827;
+  --text-secondary: #4b5563;
+  --text-muted:     #9ca3af;
+  --card-bg:        #ffffff;
+  --card-border:    #e5e7eb;
+  --card-text:      #111827;
+  --card-sub:       #6b7280;
+  --icon-bg:        rgba(0,0,0,0.05);
+  --background:     #f4f5f7;
+  --foreground:     #111827;
+}
+
+/* ── Thème light ── */
+[data-theme="dark"] {
+  --bg-base:        #080a0f;
+  --bg-surface:     #0d1117;
+  --bg-hover:       rgba(255,255,255,0.06);
+  --bg-active:      rgba(245,158,11,0.10);
+  --border:         rgba(255,255,255,0.08);
+  --text-primary:   #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted:     #64748b;
+  /* card — était cassé : --card-text valait #1c1917 (noir invisible sur fond sombre) */
+  --card-bg:        #111827;
+  --card-border:    rgba(255,255,255,0.08);
+  --card-text:      #f1f5f9;
+  --card-sub:       #94a3b8;
+  --icon-bg:        rgba(255,255,255,0.08);
+  --background:     #080a0f;
+  --foreground:     #ededed;
+  
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground:  var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background 0.2s, color 0.2s;
+}
