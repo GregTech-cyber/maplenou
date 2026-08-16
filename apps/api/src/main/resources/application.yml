@@ -1,0 +1,71 @@
+spring:
+  application:
+    name: ma-kple-nou-backend
+
+  datasource:
+    url: ${DB_URL:jdbc}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  task:
+    execution:
+      pool:
+        core-size: 4
+        max-size: 8
+        queue-capacity: 100
+      thread-name-prefix: notification-*
+
+  jpa:
+    hibernate:
+      ddl-auto: validate          # Le schéma est géré par le script SQL, pas Hibernate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+# ── JWT ────────────────────────────────────────────────────────────────
+# Générer une clé secrète sécurisée (Base64, ≥ 256 bits) :
+#   openssl rand -base64 64
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: ${JWT_EXPIRATION_MS}     # 24 heures
+
+  base-url: ${BASE_URL}
+  firebase:
+    # Nom du fichier JSON du compte de service Firebase dans src/main/resources/
+    # ⚠️  NE JAMAIS committer ce fichier — l'ajouter dans .gitignore
+    credentials-path: firebase-service-account.json
+    project-id: ${FIREBASE_PROJECT_ID}
+
+payment:
+  fedapay:
+    secret-key: ${FEDAPAY_SECRET_KEY}
+    # Sandbox (test) :  https://sandbox-api.fedapay.com
+    # Production     :  https://api.fedapay.com
+    base-url: ${FEDAPAY_BASE_URL}
+  stripe:
+    secret-key: ${STRIPE_SECRET_KEY}
+    # Clé publique — à envoyer au client Flutter pour le SDK Stripe
+    public-key: ${STRIPE_PUBLIC_KEY}
+
+# ── Cloudinary ─────────────────────────────────────────────────────────
+cloudinary:
+  cloud-name: ${CLOUDINARY_CLOUD_NAME}
+  api-key: ${CLOUDINARY_API_KEY}
+  api-secret: ${CLOUDINARY_API_SECRET}
+
+# ── Logging ────────────────────────────────────────────────────────────
+logging:
+  level:
+    com.makplenou: INFO
+    org.springframework.security: WARN
+
+# ── Swagger / OpenAPI ──────────────────────────────────────────────────
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html

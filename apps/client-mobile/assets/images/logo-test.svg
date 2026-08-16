@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <rect width="200" height="200" rx="32" fill="#f97316"/>
+  <g transform="translate(40, 35)">
+    <!-- Corps du caddie -->
+    <path d="M 10 30 L 20 30 L 35 75 L 95 75 L 108 40 L 25 40" fill="none" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Grille du caddie -->
+    <rect x="28" y="40" width="78" height="35" rx="2" fill="none" stroke="white" stroke-width="5"/>
+    <line x1="48" y1="40" x2="48" y2="75" stroke="white" stroke-width="3"/>
+    <line x1="68" y1="40" x2="68" y2="75" stroke="white" stroke-width="3"/>
+    <line x1="88" y1="40" x2="88" y2="75" stroke="white" stroke-width="3"/>
+    <line x1="28" y1="55" x2="106" y2="55" stroke="white" stroke-width="3"/>
+    <!-- Roues -->
+    <circle cx="45" cy="88" r="8" fill="none" stroke="white" stroke-width="5"/>
+    <circle cx="88" cy="88" r="8" fill="none" stroke="white" stroke-width="5"/>
+    <!-- Poignée -->
+    <path d="M 0 15 Q 5 8 15 10 L 20 30" fill="none" stroke="white" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <!-- Texte MP -->
+  <text x="100" y="178" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="white" letter-spacing="3">MP</text>
+</svg>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "916987921592",
+    "project_id": "makplenou",
+    "storage_bucket": "makplenou.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:916987921592:android:d5f6e99fe382fcda0da04d",
+        "android_client_info": {
+          "package_name": "com.greg.maplenou"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCbc9Aot3YzRfyZwy2WO-feF20C_HGQp5o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
